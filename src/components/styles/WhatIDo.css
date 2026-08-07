@@ -1,0 +1,465 @@
+.whatIDO {
+  position: relative;
+  opacity: 1;
+  width: 100%;
+  z-index: 11;
+  box-sizing: border-box;
+}
+
+.whatIDO-sticky {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  width: var(--cWidth);
+  max-width: 1920px;
+  margin: auto;
+  min-height: 100vh;
+  padding: 80px 50px 120px;
+  gap: 60px;
+  box-sizing: border-box;
+}
+
+.what-box {
+  position: relative;
+  z-index: 9;
+  display: flex;
+  flex-direction: column;
+}
+
+.what-box:first-child {
+  flex: 0 0 auto;
+}
+
+.what-box:last-child {
+  flex: 0 0 auto;
+  width: 450px;
+  position: relative;
+  z-index: 15;
+}
+
+.what-box h2.what-section-title {
+  font-size: calc(4vw + 25px);
+  line-height: 1.05;
+  font-weight: 600;
+  margin: 0;
+  letter-spacing: -1px;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 0.05em;
+  word-spacing: normal;
+}
+
+.what-title-line {
+  display: block;
+}
+
+.what-title-white {
+  color: #ffffff;
+}
+
+.what-title-accent {
+  color: var(--accentColor, #c2a4ff);
+}
+
+.what-box-in {
+  flex-direction: column;
+  height: auto;
+  margin-left: 0;
+  position: relative;
+  display: none;
+  gap: 20px;
+  margin-top: 80px;
+}
+
+.what-content {
+  width: 450px;
+  height: auto;
+  min-height: auto;
+  overflow: visible;
+  transition: 0.5s;
+  position: relative;
+  padding: 35px;
+  box-sizing: border-box;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+}
+
+.what-noTouch:hover,
+.what-content-active {
+  min-height: auto;
+  padding: 40px 50px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  transform: translateX(10px);
+}
+
+.what-noTouch:hover ~ .what-content,
+.what-box-in:hover .what-noTouch:not(:hover),
+.what-content.what-sibling {
+  min-height: auto;
+  padding: 35px;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.what-content h3 {
+  font-size: 35px;
+  letter-spacing: 1px;
+  margin: 0 0 8px 0;
+  font-weight: 600;
+}
+
+.what-content p {
+  font-size: 14px;
+  line-height: 18px;
+  font-weight: 200;
+  letter-spacing: 0.7px;
+  margin: 10px 0;
+}
+
+.what-content h4 {
+  font-weight: 300;
+  letter-spacing: 1px;
+  margin: 0;
+  font-size: 14px;
+  opacity: 0.3;
+}
+
+.what-content::before,
+.what-corner::before,
+.what-content::after,
+.what-corner::after {
+  content: "";
+  width: 10px;
+  height: 10px;
+  position: absolute;
+  border: 4px solid #fff;
+  opacity: 0;
+  animation: whatCorners 0.2s 1 forwards;
+  animation-delay: 0.5s;
+}
+
+@keyframes whatCorners {
+  100% {
+    opacity: 1;
+  }
+}
+
+.what-content::before {
+  top: -2px;
+  left: -2px;
+  border-right: none;
+  border-bottom: none;
+}
+
+.what-corner::before {
+  top: -2px;
+  right: -2px;
+  border-left: none;
+  border-bottom: none;
+}
+
+.what-content::after {
+  bottom: -2px;
+  left: -2px;
+  border-top: none;
+  border-right: none;
+}
+
+.what-corner::after {
+  bottom: -2px;
+  right: -2px;
+  border-left: none;
+  border-top: none;
+}
+
+.what-content-in {
+  height: auto;
+  overflow: visible;
+  opacity: 0;
+  animation: whatFlicker 0.5s 1 forwards;
+  animation-delay: 0.8s;
+}
+
+@keyframes whatFlicker {
+  0%,
+  25%,
+  35%,
+  60% {
+    opacity: 0;
+  }
+
+  30%,
+  50%,
+  40%,
+  100% {
+    opacity: 1;
+  }
+}
+
+.what-content-in h5 {
+  font-weight: 300;
+  opacity: 0.5;
+  font-size: 12px;
+  letter-spacing: 1px;
+  font-family: "Geist", sans-serif;
+  margin: 15px 0 8px 0;
+  text-transform: uppercase;
+}
+
+@keyframes whatBorders {
+  80% {
+    opacity: 0.8;
+  }
+
+  100% {
+    max-height: 100%;
+    max-width: 100%;
+    opacity: 0.2;
+  }
+}
+
+.what-content-flex {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+
+.what-tags {
+  font-size: 13px;
+  font-weight: 400;
+  padding: 2px 7px;
+  background-color: rgba(255, 255, 255, 0.15);
+  border: 1px solid #ffffff50;
+  border-radius: 30px;
+  opacity: 0.8;
+}
+
+.what-noTouch:hover .what-tags,
+.what-content-active .what-tags {
+  opacity: 1;
+}
+
+@media only screen and (max-width: 1600px) {
+  .what-box h2.what-section-title {
+    font-size: calc(3.5vw + 20px);
+  }
+}
+
+@media only screen and (max-width: 1400px) {
+  .what-box h2.what-section-title {
+    font-size: calc(3vw + 18px);
+  }
+
+  .what-content h3 {
+    font-size: 28px;
+  }
+
+  .what-content {
+    padding: 30px;
+    width: 400px;
+  }
+
+  .what-content p {
+    font-size: 13px;
+  }
+
+  .what-tags {
+    font-size: 12px;
+  }
+}
+
+@media only screen and (max-width: 1024px) {
+  .what-box-in {
+    display: flex;
+  }
+}
+
+@media only screen and (max-width: 1200px) {
+  .whatIDO-sticky {
+    flex-direction: column;
+    align-items: center;
+    padding: 80px 30px;
+  }
+
+  .what-box:first-child {
+    text-align: center;
+    margin-bottom: 60px;
+  }
+
+  .what-box h2.what-section-title {
+    font-size: 60px;
+    line-height: 55px;
+  }
+
+  .what-box:last-child {
+    width: 100%;
+    max-width: 550px;
+  }
+
+  .what-box-in {
+    margin-top: 60px;
+    gap: 25px;
+  }
+
+  .what-content {
+    width: 100%;
+    padding: 35px;
+  }
+
+  .what-content h3 {
+    font-size: 26px;
+  }
+}
+
+@media only screen and (max-width: 900px) {
+  .whatIDO-sticky {
+    padding: 60px 20px;
+  }
+
+  .what-box h2.what-section-title {
+    font-size: 48px;
+    line-height: 44px;
+  }
+
+  .what-content h3 {
+    font-size: 24px;
+  }
+
+  .what-content {
+    padding: 25px;
+  }
+
+  .what-content h5,
+  .what-content-flex {
+    opacity: 0;
+    transition: 0.3s;
+  }
+
+  .what-noTouch:hover h5,
+  .what-content-active h5,
+  .what-noTouch:hover .what-content-flex,
+  .what-content-active .what-content-flex {
+    opacity: 1;
+  }
+
+  .what-tags {
+    font-size: 11px;
+  }
+}
+
+@media only screen and (max-width: 768px) {
+  .whatIDO-sticky {
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    padding: 56px 12px;
+    min-height: auto;
+    width: 100%;
+    max-width: 100vw;
+    box-sizing: border-box;
+    gap: 24px;
+  }
+
+  .what-box:first-child {
+    margin-bottom: 0;
+    text-align: left;
+  }
+
+  .what-box h2.what-section-title {
+    font-size: clamp(32px, 9vw, 44px);
+    line-height: 1.05;
+  }
+
+  .what-box:last-child {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .what-box-in {
+    margin-top: 0;
+    gap: 16px;
+    display: flex;
+  }
+
+  .what-content {
+    width: 100%;
+    max-width: 100%;
+    padding: 20px;
+    min-height: auto;
+    box-sizing: border-box;
+    transform: none !important;
+  }
+
+  .what-noTouch:hover,
+  .what-content-active,
+  .what-content.what-sibling {
+    transform: none !important;
+    padding: 20px;
+    min-height: auto;
+  }
+
+  .what-content h3 {
+    font-size: 22px;
+  }
+
+  .what-content h5,
+  .what-content-flex {
+    opacity: 1;
+  }
+
+  .what-content-in {
+    opacity: 1;
+    animation: none;
+  }
+}
+
+@media only screen and (max-width: 550px) {
+  .whatIDO-sticky {
+    padding: 48px 12px;
+  }
+
+  .what-box h2.what-section-title {
+    font-size: 34px;
+    line-height: 1.05;
+  }
+}
+
+@media only screen and (min-width: 1025px) {
+  .whatIDO {
+    min-height: 150vh;
+  }
+
+  .whatIDO-sticky {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    min-height: 100vh;
+    align-items: center;
+    padding: 0 50px;
+    box-sizing: border-box;
+  }
+
+  .what-box:first-child {
+    padding-top: 0;
+    align-self: center;
+  }
+
+  .what-box-in {
+    margin-top: 0;
+  }
+
+  .what-content-flex {
+    max-width: 100%;
+  }
+}
+
+@media only screen and (min-width: 1950px) {
+  .what-box h2.what-section-title {
+    font-size: 7rem;
+    line-height: 6.8rem;
+  }
+}

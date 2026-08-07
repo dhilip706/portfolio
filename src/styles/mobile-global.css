@@ -1,0 +1,236 @@
+/* Site-wide mobile optimizations — desktop layout unchanged above 768px */
+
+@media only screen and (max-width: 768px) {
+  :root {
+    --cWidth: calc(100% - 24px);
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  body {
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    min-height: 100dvh;
+    -webkit-overflow-scrolling: touch;
+    user-select: text;
+    -webkit-user-select: text;
+  }
+
+  .container-main,
+  .container1 {
+    width: 100%;
+    max-width: 100vw;
+    overflow-x: hidden;
+  }
+
+  .section-container {
+    width: var(--cWidth) !important;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+
+  .header {
+    padding-top: max(12px, env(safe-area-inset-top)) !important;
+  }
+
+  .play-page,
+  .myworks-page {
+    padding-left: max(10px, env(safe-area-inset-left));
+    padding-right: max(10px, env(safe-area-inset-right));
+    padding-bottom: max(20px, env(safe-area-inset-bottom));
+  }
+
+  button,
+  .control-btn,
+  .chat-send-btn,
+  .back-button,
+  .nav-toggle,
+  .see-all-btn,
+  .cta-btn {
+    min-height: 44px;
+  }
+
+  .header .nav-links a {
+    min-height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .cursor-main {
+    display: none !important;
+  }
+
+  .about-section {
+    padding: 0 12px;
+    box-sizing: border-box;
+    min-height: auto;
+    height: auto;
+  }
+
+  .about-me {
+    max-width: 100%;
+    width: 100%;
+    padding: 40px 0 32px;
+    transform: none !important;
+  }
+
+  .about-me h3.about-section-title {
+    font-size: clamp(1.65rem, 7vw, 2.25rem);
+    letter-spacing: 0.02em;
+  }
+
+  .about-me p {
+    font-size: clamp(19px, 5vw, 24px);
+    line-height: 1.35;
+  }
+
+  .whatIDO,
+  .career-section,
+  .contact-section,
+  .work-section,
+  .techstack-new {
+    overflow-x: hidden;
+  }
+
+  .career-section {
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .call-to-action-section,
+  .cta-section {
+    padding-left: 12px;
+    padding-right: 12px;
+    box-sizing: border-box;
+  }
+
+  .contact-section {
+    padding-left: 12px;
+    padding-right: 12px;
+    box-sizing: border-box;
+  }
+
+  .contact-container {
+    width: 100% !important;
+    max-width: 100%;
+  }
+
+  .contact-box a.contact-social {
+    font-size: 17px;
+    word-break: break-word;
+  }
+
+  .work-section .section-container {
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  .work-section h2 {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  .work-box {
+    padding: 24px 16px;
+    box-sizing: border-box;
+  }
+
+  .work-flex .work-box:nth-child(even) {
+    flex-direction: column;
+  }
+
+  .work-image img {
+    max-height: min(200px, 42vw);
+    width: auto;
+    margin: 0 auto;
+    object-fit: contain;
+  }
+
+  .see-all-works h3 {
+    font-size: 24px;
+  }
+
+  .see-all-btn {
+    width: 100%;
+    max-width: 280px;
+    text-align: center;
+    box-sizing: border-box;
+  }
+
+  .resume-button {
+    display: none;
+  }
+
+  .landing-circle1 {
+    width: 180px;
+    height: 180px;
+    opacity: 0.45;
+  }
+
+  .nav-fade {
+    height: 80px;
+  }
+
+  .landing-section {
+    padding-top: max(68px, calc(52px + env(safe-area-inset-top)));
+  }
+
+  .loading-header {
+    padding-left: max(12px, env(safe-area-inset-left));
+    padding-right: max(12px, env(safe-area-inset-right));
+  }
+
+  .loading-wrap {
+    max-width: calc(100vw - 32px);
+  }
+
+  /* Split text readable on small screens */
+  .split-h2 {
+    white-space: normal;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+  }
+
+  .para .split-line {
+    overflow: visible;
+  }
+}
+
+@media only screen and (max-width: 480px) {
+  :root {
+    --cWidth: calc(100% - 20px);
+  }
+
+  .about-me h3.about-section-title {
+    font-size: clamp(1.5rem, 8vw, 2rem);
+    letter-spacing: 0.02em;
+  }
+
+  .career-section h2 {
+    font-size: 34px;
+    line-height: 1.1;
+  }
+
+  .contact-section h3 {
+    font-size: 28px;
+  }
+
+  .cta-btn {
+    width: 100%;
+    justify-content: center;
+    box-sizing: border-box;
+  }
+}
+
+@media only screen and (max-width: 768px) {
+  body:has(.play-page),
+  body:has(.myworks-page) {
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    height: auto !important;
+  }
+}
